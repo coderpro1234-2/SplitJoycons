@@ -1,5 +1,9 @@
-name: build
-on: [push, workflow_dispatch]
+name: build and release
+on:
+  push:
+    paths: ['source/**', 'Makefile', '.github/workflows/build.yml']
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -7,7 +11,26 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: make
+      - run: mv *.nro SplitJoycons-swap.nro
       - uses: actions/upload-artifact@v6
         with:
           name: SplitJoycons-swap
-          path: "*.nro"
+          path: SplitJoycons-swap.nro
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: SplitJoycons-swap
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "swap-${{ github.run_number }}" SplitJoycons-swap.nro
+          --repo "${{ github.repository }}"
+          --target "${{ github.sha }}"
+          --title "SplitJoycons swap, build ${{ github.run_number }}"
+          --notes "Unofficial mod of SplitJoycons by xick (GPL-3.0). Press ZL or ZR to swap players 1 and 2."
