@@ -43,7 +43,8 @@ SOURCES		:=	source
 DATA		:=	data
 INCLUDES	:=	include
 
-APP_AUTHOR := xick
+APP_AUTHOR := SirCodesALot0
+APP_VERSION := 2.0.0
 
 #ROMFS	:=	romfs
 
