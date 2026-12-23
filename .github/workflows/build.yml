@@ -1,0 +1,13 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: make
+      - uses: actions/upload-artifact@v6
+        with:
+          name: SplitJoycons-swap
+          path: "*.nro"
