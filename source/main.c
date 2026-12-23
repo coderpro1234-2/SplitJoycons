@@ -24,7 +24,7 @@ int main(int argc, char* argv[])
     PadState pad;
     padInitializeAny(&pad);
 
-    printf("\x1b[1;1HSplitJoycons by @xick (swap mod)");
+    printf("\x1b[1;1HSplitJoycons swap mod");
     printf("\x1b[3;1H1. Detach both Joy-Cons.");
     printf("\x1b[4;1H2. Press ZL or ZR to swap players.");
     printf("\x1b[5;1H3. Press HOME and return to your game.");
